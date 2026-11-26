@@ -1,6 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 import os
+from threading import Thread
 import sys
 
 def health_check():
@@ -10,18 +11,27 @@ def health_check():
     return response.status_code
 
 def get_glossary():
-    urlgloss = 'https://theeyeofjudgment.wordpress.com/game-guide/glossary/'
-    gloss = requests.get(urlgloss)
-    glosssoup = BeautifulSoup(gloss.text,'html.parser')
-    for line in glosssoup.find_all('p'):
-        print(line.text)
+        url = requests.get(f'https://theeyeofjudgment.wordpress.com/game-guide/glossary/')
+        glosssoup = BeautifulSoup(url.text,'html.parser')
+        # for line in glosssoup.find_all('p'):
+        #     print(line.text)
+        strongtext = [line.text for line in glosssoup.find_all('strong')]
+        ptext = [line.text.split('\n') for line in glosssoup.find_all('p')]
+        print(ptext[2][0] in strongtext[0])
+
 
 def get_trophies():
-    urltrophy = 'https://theeyeofjudgment.wordpress.com/game-guide/trophy-guide/'
-    trop = requests.get(urltrophy)
-    tropsoup = BeautifulSoup(trop.text,'html.parser')
-    for line in tropsoup.find_all('p'):
-        print(line.text)
+    url = requests.get(f'https://theeyeofjudgment.wordpress.com/game-guide/trophy-guide')
+    glosssoup = BeautifulSoup(url.text,'html.parser')
+    strongtext = [line.text for line in glosssoup.find_all('strong')]
+    ptext = [line.text.split('\n') for line in glosssoup.find_all('p')]
+    #print(ptext[0][0] in strongtext[0])
+    for line in glosssoup.find_all('p'):
+            print(line.text.split('\n')[0] in strongtext, line.text)
+
+
+# get_glossary()
+#get_trophies()
 
 def get_management():
     try:
@@ -40,9 +50,8 @@ def get_cards():
     try:
         os.makedirs('Cards')
     except FileExistsError:
-        pass 
+        pass
     links = ['set-1-cards','set-2-cards','set-3-cards','promo-card','psp-dlc','actioncards']
-    links = ['actioncards']
     for link in links:
         url = f'https://theeyeofjudgment.wordpress.com/card-list/{link}/'
         u = requests.get(url)
@@ -50,17 +59,17 @@ def get_cards():
         for src in usoup.find_all('img')[1:]:
             if src.get('src').split('/')[2] == 'theeyeofjudgment.wordpress.com':
                 cardname = src.get('src').split('/')[7].replace('?w=107','')
-                cardtype = cardname.split('.')[1]
                 cardlink = src.get('src').replace('?w=107','')
                 down = requests.get(cardlink,stream=True)
                 try:
-                    os.makedirs(f'{link}')
+                    os.makedirs(f'Cards/{link}')
                 except FileExistsError:
                     pass 
-                if os.path.exists(f'Cards/{link}/{cardname}.{cardtype}') == False:
-                    file = open(f'Cards/{link}/{cardname}.{cardtype}','wb')
+                if os.path.exists(f'Cards/{link}/{cardname}') == False:
+                    file = open(f'Cards/{link}/{cardname}','wb')
                     file.write(down.content)
                     file.close()
+
 
 def get_media():
     try:
@@ -74,35 +83,73 @@ def get_media():
         usoup = BeautifulSoup(u.text,'html.parser')
         for src in usoup.find_all('img')[1:]:
             if src.get('src').split('/')[2] == 'theeyeofjudgment.wordpress.com':
-                cardname = src.get('src').split('/')[7].replace('?w=107','')
-                cardtype = cardname.split('.')[1]
-                cardlink = src.get('src').replace('?w=107','')
+                size = src.get('src').split('=')[1]
+                cardname = src.get('src').split('/')[7].replace(f'?w={size}','')
+                cardlink = src.get('src').replace(f'?w={size}','')
                 down = requests.get(cardlink,stream=True)
                 try:
-                    os.makedirs(f'{link}')
+                    os.makedirs(f'Media/{link}')
                 except FileExistsError:
                     pass 
-                if os.path.exists(f'Media/{link}/{cardname}.{cardtype}') == False:
-                    file = open(f'Media/{link}/{cardname}.{cardtype}','wb')
+                if os.path.exists(f'Media/{link}/{cardname}') == False:
+                    file = open(f'Media/{link}/{cardname}','wb')
                     file.write(down.content)
                     file.close()
 
+
 def get_music():
-    # home = os.path.dirname(os.path.abspath(sys.argv[0]))
-    # os.chdir('Media')
-    # try:
-    #     os.makedirs('Music')
-    # except FileExistsError:
-    #     pass
+    try:
+        os.makedirs('Music')
+    except FileExistsError:
+        pass
     url = 'https://theeyeofjudgment.wordpress.com/media/soundtrack/'
     u = requests.get(url)
     usoup = BeautifulSoup(u.text,'html.parser')
-    for song in usoup.find_all('p')[3:-13]:
+    for song in usoup.find_all('p')[4:-13]:
         listing = song.text.split('\n')
-        link = listing[-1]
-        title = listing[0]
-        print(title)
-        print(link)
+        if len(listing) > 1:
+            link = listing[-1]
+            title = listing[-2]
+            filetype = link.split('.')[-1]
+            down = requests.get(link,stream=True)
+            if os.path.exists(f'Music/{title}') == False:
+                            file = open(f'Music/{title}.{filetype}','wb')
+                            file.write(down.content)
+                            file.close()
+
+def multi():
+    thread1 = Thread(target=get_glossary)
+    thread2 = Thread(target=get_management)
+    thread3 = Thread(target=get_cards)
+    thread4 = Thread(target=get_media)
+    thread5 = Thread(target=get_music)
+
+    thread1.start()
+    thread2.start()
+    thread3.start()
+    thread4.start()
+    thread5.start()
+
+    thread1.join()
+    thread2.join()
+    thread3.join()
+    thread4.join()
+    thread5.join()
+
+def archive():
+    if health_check() != 200:
+        return 'The site is currently unavailable.'
+    try:
+        os.makedirs('EyeofJudgement')
+    except FileExistsError:
+        pass
+    os.chdir('EyeofJudgement')
+    multi()
+
+    return print('All tasks completed')
+
+archive()
 
 
-get_music()
+
+
