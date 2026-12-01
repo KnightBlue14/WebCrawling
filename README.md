@@ -62,7 +62,7 @@ Similarly, we can grab more additional media. In this case, wallpapers, gameplay
 
 The basic idea is the same here, but the setup is quite different. Before, all the files were stored on the wordpress address, and had the title, filetype and link embedded together. Here, though, we need to do a bit mroe legwork.
 
-The files are embedded in players, with attached titles. After selecting for only the range we want, we can scrape the link and title of the track. We also need to account for separator lines by only checking lists of length greater than one, as these dividers appear as single-entry lists, and select 1st 2nd from the back, rather than the first and second items, because there are also embedded images that don't actually append any text to the list, but do add another entry, resulting in a length of 3. We can't simply ignore these lists, as they still contain information we want, so we instead select in such a way that these unwanted entries are ignored.
+The files are embedded in players, with attached titles. After selecting for only the range we want, we can scrape the link and title of the track. We also need to account for separator lines by only checking lists of length greater than one, as these dividers appear as single-entry lists, and select 1st & 2nd from the back, rather than the first and second items, because there are also embedded images that don't actually append any text to the list, but do add another entry, resulting in a length of 3. We can't simply ignore these lists, as they still contain information we want, so we instead select in such a way that these unwanted entries are ignored.
 
 From there, we can perform a request on the link, and download it with the title applied, unlike before where we already had the title. We also need to manually add the file type. They are all mp3 here, so hardcoding it would be fine, but on other sites with multiple media types, you would want to make this part variable. Otherwise, the file either might not download, or it wouldn't be written to the appropriate file type, resulting in it not working until you change it.
 
@@ -71,6 +71,8 @@ From there, we can perform a request on the link, and download it with the title
 Finally we can bring it all together in one controller function. To speed it up, I also first build a function to make use of multithreading, allowing all of the functions to run at once. On more robust sites, this will almost certainly trigger anti-bot protections, so either don't use it, or introduce a measure to slow down the scraping. Again, this site specifically does not appear to have such measures, so it works fine here. One way to slow scraping would be to add a sleep command
 ```
 for category in landingpage:
+    chec-for-info
+    check-for-media-page-link
     for page in mediapages:
         request
         soup
@@ -79,7 +81,7 @@ for category in landingpage:
         time.sleep(2)
     time.sleep(5)
 ```
-which will cause the script to wait until the time has passed, though it will, obviously, take longer to complete the task. How long you find acceptable without being blocked will be up to you.
+which will cause the script to wait until the time has passed, though it will, obviously, take longer to complete the task. How long you find acceptable without being blocked will be up to you. 
 
 Back to the function, we set up threads for each function, then start
 ```
