@@ -2,6 +2,8 @@
 
 In the age of AI, companies have used web crawlers, among many other methods, to scrape websites, using the output to train AI models. In addition, they have collectively been hoarding the resources to deploy said models, including GPUs, storage and, especially, RAM, forcing everyone else to fight over the scraps. As a result, many community led websites have been forced to shut their doors, due to, among other reasons, the increased cost of maintenance, with core compnents doubling, if not tripling, if not quintupling in price for regular consumers. This has prompted me to begin looking into my own web crawling and archiving solutions, to help preserve these archives in the event they cannot continue to operate. Success has been mixed, as some sites operate protections against such measures (as they should, for reasons I'll explain later), but others have either gone without or used more lenient security, usually due to the subject being so niche or the community so small that it isn't really necessary.
 
+The general idea is that, rather than downloading files directly, requiring that download options are directly provided to the user, crawlers and scrapers will read through the contents of a webpage, identifying assets and media, then pull them to the user's machine. How exactly this is done will vary from site to site, but it generally follows the same formula.
+
 In this repo, I have included a crawler for one such website, a fan archive site for a PS3 game called 'The Eye of Judgement'. I will also add other examples of code in the readme as reference for more advanced crawlers.
 
 ## DISCLAIMER
@@ -71,7 +73,7 @@ From there, we can perform a request on the link, and download it with the title
 Finally we can bring it all together in one controller function. To speed it up, I also first build a function to make use of multithreading, allowing all of the functions to run at once. On more robust sites, this will almost certainly trigger anti-bot protections, so either don't use it, or introduce a measure to slow down the scraping. Again, this site specifically does not appear to have such measures, so it works fine here. One way to slow scraping would be to add a sleep command
 ```
 for category in landingpage:
-    chec-for-info
+    check-for-info
     check-for-media-page-link
     for page in mediapages:
         request
@@ -94,3 +96,8 @@ next part
 Adding the join command means that the script will wait until everything is done before proceeding.
 
 Finally, we build our master command. We first perform our health check, heading off any further action if it cannot reach the website. Then, we create a directory to store everything, and move inside before completing all the functions, capped off with a completion message.
+
+### Warehousing
+
+Now that we have the files, they are available even if the website or wider internet is down. But, another problem presents itself. In this case, we have over 300 cards, plus associated materials lumped into folders. It's not that big a deal here, but if we had 10 times, or 100 times the number of files, now it's a major problem if we want to track down a specific one. This is what in data terms would be called a 'data lake'. What we want is a 'data warehouse'.
+

@@ -30,7 +30,7 @@ def get_trophies():
             print(line.text.split('\n')[0] in strongtext, line.text)
 
 
-# get_glossary()
+#get_glossary()
 #get_trophies()
 
 def get_management():
@@ -45,6 +45,8 @@ def get_management():
         usoup = BeautifulSoup(u.text,'html.parser')
         for line in usoup.find_all('p'):
             print(line.text)
+
+get_management()
 
 def get_cards():
     try:
@@ -148,7 +150,7 @@ def archive():
 
     return print('All tasks completed')
 
-archive()
+#archive()
 
 
 
