@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 import os
 from threading import Thread
 import sys
+import pandas as pd
 
 def health_check():
     urlmain = 'https://theeyeofjudgment.wordpress.com/'
@@ -15,38 +16,65 @@ def get_glossary():
         glosssoup = BeautifulSoup(url.text,'html.parser')
         # for line in glosssoup.find_all('p'):
         #     print(line.text)
-        strongtext = [line.text for line in glosssoup.find_all('strong')]
-        ptext = [line.text.split('\n') for line in glosssoup.find_all('p')]
-        print(ptext[2][0] in strongtext[0])
+        ptext = [line.text.split('\n') for line in glosssoup.find_all('p')][2:-8]
+        df_gloss = pd.DataFrame(ptext)
 
 
 def get_trophies():
     url = requests.get(f'https://theeyeofjudgment.wordpress.com/game-guide/trophy-guide')
     glosssoup = BeautifulSoup(url.text,'html.parser')
     strongtext = [line.text for line in glosssoup.find_all('strong')]
-    ptext = [line.text.split('\n') for line in glosssoup.find_all('p')]
-    #print(ptext[0][0] in strongtext[0])
-    for line in glosssoup.find_all('p'):
-            print(line.text.split('\n')[0] in strongtext, line.text)
-
+    ptext = [line.text.split('\n') for line in glosssoup.find_all('p')][:-9]
+    for i in ptext:
+        if len(i) > 2:
+            next = ptext.index(i)+1
+            istore1, istore2 = i[2],i[3]
+            i.remove(i[3]), i.remove(i[2])
+            ptext.insert(next,[istore1,istore2])
+        if str.isupper(i[0]) == True:
+            tier = i[0]
+            i.remove(i[1]), i.remove(i[0])
+        if len(i) > 0:
+            i.append(tier)
+        ptext[ptext.index(i)] == i
+    #print(ptext)
+    df_trop = pd.DataFrame(ptext).dropna()
+    #print(df_trop)
 
 #get_glossary()
-#get_trophies()
+#get_trophies(,'deck-building','sample-decks')
 
 def get_management():
     try:
-        os.makedirs('Cards')
+        os.makedirs('Management')
     except FileExistsError:
         pass 
-    links = ['pre-constructed-deck-list','deck-building','sample-decks']
+    links = ['pre-constructed-deck-list']
     for link in links:
+        redact = 9
+        if link == 'sample-decks':
+            redact = 20
         url = f'https://theeyeofjudgment.wordpress.com/deck-management/{link}/'
         u = requests.get(url)
         usoup = BeautifulSoup(u.text,'html.parser')
-        for line in usoup.find_all('p'):
-            print(line.text)
+        ptext = [line.text.split('\n') for line in usoup.find_all('strong')]
+        title = []
+        cards = []
+        for p in ptext:
+            if link =='pre-constructed-deck-list':
+                print(p)
+            elif link == 'deck-building':
+                print(p[0])
+            else:
+                if len(p[0]) != 0:
+                    if 'youtube' not in p[0]:
+                        print(p)
+
+        print('\n\n\n')
+
 
 get_management()
+
 
 def get_cards():
     try:
