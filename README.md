@@ -1,10 +1,12 @@
 # Web Crawling
 
-In the age of AI, companies have used web crawlers, among many other methods, to scrape websites, using the output to train AI models. In addition, they have collectively been hoarding the resources to deploy said models, including GPUs, storage and, especially, RAM, forcing everyone else to fight over the scraps. As a result, many community led websites have been forced to shut their doors, due to, among other reasons, the increased cost of maintenance, with core compnents doubling, if not tripling, if not quintupling in price for regular consumers. This has prompted me to begin looking into my own web crawling and archiving solutions, to help preserve these archives in the event they cannot continue to operate. Success has been mixed, as some sites operate protections against such measures (as they should, for reasons I'll explain later), but others have either gone without or used more lenient security, usually due to the subject being so niche or the community so small that it isn't really necessary.
+In the age of AI, companies have used web crawlers, among many other methods, to scrape websites, using the output to train AI models. In addition, they have collectively been hoarding the resources to deploy said models, including GPUs, storage and, especially, RAM, forcing everyone else to fight over the scraps. As a result, many community led websites have been forced to shut their doors, due to, among other reasons, the increased cost of maintenance, with core compnents doubling, if not tripling, if not quintupling in price for regular consumers. 
+
+This has prompted me to begin looking into my own web crawling and archiving solutions, to help preserve these archives in the event they cannot continue to operate. Success has been mixed, as some sites operate protections against such measures (as they should, for reasons I'll explain later), but others have either gone without or used more lenient security, usually due to the subject being so niche or the community so small that it isn't really necessary.
 
 The general idea is that, rather than downloading files directly, requiring that download options are directly provided to the user, crawlers and scrapers will read through the contents of a webpage, identifying assets and media, then pull them to the user's machine. How exactly this is done will vary from site to site, but it generally follows the same formula.
 
-In this repo, I have included a crawler for one such website, a fan archive site for a PS3 game called 'The Eye of Judgement'. I will also add other examples of code in the readme as reference for more advanced crawlers.
+In this repo, I have included a crawler for one such website, a fan archive site for a PS3 game called 'The Eye of Judgement'. I will also add other examples of code in the readme as reference for more advanced crawlers. I don't mean to imply that everything I do here will be the best way to do it, given how small this archive ultimately is, this is meant to serve as an example of how such a tool could be built.
 
 ## DISCLAIMER
 This repo is for educational purposes, and is not affiliated with the website featured in the executable. That site is also for educational purposes only. All content mentioned is the property of their respective owners, including but not limited to -
@@ -100,4 +102,16 @@ Finally, we build our master command. We first perform our health check, heading
 ### Warehousing
 
 Now that we have the files, they are available even if the website or wider internet is down. But, another problem presents itself. In this case, we have over 300 cards, plus associated materials lumped into folders. It's not that big a deal here, but if we had 10 times, or 100 times the number of files, now it's a major problem if we want to track down a specific one. This is what in data terms would be called a 'data lake'. What we want is a 'data warehouse'.
+
+Warehousing involves taking unsorted information and storing it in a manner that makes it much easier to find. For instance, taking sales records and storing them in a SQL database, which links to customer information, banking details, staffing information, and so on. Every piece of information needed for the goal to function. Again, this would be dearly inefficient for this repo, it is meant to serve as an example of how this could be incorporated into the project timeline.
+
+In this case, I will collect all of the information from the site, metadata and details from the asset files, and store them in a database. In practice, this would be done as part of the process, I've broken them into 2 scripts for readability.
+
+### SQL setup
+
+TO start, we need to build a few functions to collect some new data - one to collect the hash for all of the files, one to 'read' the images, and one to check how long the audio files are. 
+
+Hashing is useful because it allows us to 'translate' an image into unique machine-readable text, and it is consistent as long as the same algorithm is used (in this case, SHA256). This means that if we want to search for a specific image, we can hash it and then search using that output to find the corresponding entry in our database.
+
+This is also a chance to make use of an LLM - using a vision enabled model, I can generate descriptions of the image files, then push that description into the database. This has it's own concerns to keep in mind, such as how powerful a model you use vs time and resource usage, as well as checking that the descriptions are accurate. In my case I'm using a small qwen model, locally hosted, that uses 4GB of vram to run. Accuracy is mixed, it sometimes mistakes features or simply gets details wrong, but I'm prepared to be lenient here because it's generally good enough, and it has no context for what it's describing anyway.
 

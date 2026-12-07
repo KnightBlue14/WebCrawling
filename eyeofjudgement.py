@@ -5,6 +5,7 @@ from threading import Thread
 import sys
 import pandas as pd
 
+
 def health_check():
     urlmain = 'https://theeyeofjudgment.wordpress.com/'
     response = requests.get(urlmain, timeout=10)
@@ -73,7 +74,7 @@ def get_management():
         print('\n\n\n')
 
 
-get_management()
+# get_management()
 
 
 def get_cards():
@@ -106,7 +107,7 @@ def get_media():
         os.makedirs('Media')
     except FileExistsError:
         pass 
-    links = ['concept-art','gameplay','wallpapers']
+    links = ['concept-art','gameplay']
     for link in links:
         url = f'https://theeyeofjudgment.wordpress.com/card-list/{link}/'
         u = requests.get(url)
@@ -117,14 +118,39 @@ def get_media():
                 cardname = src.get('src').split('/')[7].replace(f'?w={size}','')
                 cardlink = src.get('src').replace(f'?w={size}','')
                 down = requests.get(cardlink,stream=True)
-                try:
-                    os.makedirs(f'Media/{link}')
-                except FileExistsError:
-                    pass 
-                if os.path.exists(f'Media/{link}/{cardname}') == False:
-                    file = open(f'Media/{link}/{cardname}','wb')
-                    file.write(down.content)
-                    file.close()
+                # try:
+                #     os.makedirs(f'Media/{link}')
+                # except FileExistsError:
+                #     pass 
+                # if os.path.exists(f'Media/{link}/{cardname}') == False:
+                #     file = open(f'Media/{link}/{cardname}','wb')
+                #     file.write(down.content)
+                #     file.close()
+
+def get_wallpaper():
+    try:
+        os.makedirs('Media')
+    except FileExistsError:
+        pass 
+    url = f'https://theeyeofjudgment.wordpress.com/card-list/wallpapers/'
+    link = 'concept-art'
+    u = requests.get(url)
+    usoup = BeautifulSoup(u.text,'html.parser')
+    for name in usoup.find_all('dl'):
+        fullname = name.text.strip().replace(' ','_').replace('×','x')
+        src_img = name.find_all('img')
+        #print(src_img[0],'\n\n')
+        src_link = name.find_all('a')
+        type = src_link[0].get('href').split('.')[-1]
+        down = requests.get(src_link[0].get('href'),stream=True)
+        try:
+            os.makedirs(f'Media/Wallpapers')
+        except FileExistsError:
+            pass 
+        if os.path.exists(f'Media/Wallpapers/{fullname}.{type}') == False:
+            file = open(f'Media/Wallpapers/{fullname}.{type}','wb')
+            file.write(down.content)
+            file.close()
 
 
 def get_music():
