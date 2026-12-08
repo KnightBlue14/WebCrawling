@@ -17,13 +17,13 @@ model = 'qwen3.5:4b'
 home = os.path.dirname(os.path.abspath(sys.argv[0]))
 
 def demo_start():
-    # cursor.execute("""Drop TABLE IF EXISTS cards""")
-    # cursor.execute("""Drop TABLE IF EXISTS glossary""")
-    # cursor.execute("""Drop TABLE IF EXISTS trophies""")
-    # cursor.execute("""Drop TABLE IF EXISTS music""")
-    # cursor.execute("""Drop TABLE IF EXISTS concept""")
-    # cursor.execute("""Drop TABLE IF EXISTS gameplay""")
-    # cursor.execute("""Drop TABLE IF EXISTS wallpapers""")
+    cursor.execute("""Drop TABLE IF EXISTS cards""")
+    cursor.execute("""Drop TABLE IF EXISTS glossary""")
+    cursor.execute("""Drop TABLE IF EXISTS trophies""")
+    cursor.execute("""Drop TABLE IF EXISTS music""")
+    cursor.execute("""Drop TABLE IF EXISTS concept""")
+    cursor.execute("""Drop TABLE IF EXISTS gameplay""")
+    cursor.execute("""Drop TABLE IF EXISTS wallpapers""")
     pass
 
 
@@ -144,7 +144,6 @@ def store_cards():
         os.chdir(f'EyeofJudgement/Cards/{folder}')
         for pic in pics:
             count += 1
-            print(count)
             if count <= end:
                 print('Primary Key spot occupied, advancing...')
                 pass
@@ -203,12 +202,16 @@ def store_wallpaper():
 def store_dfs():
     df_gloss = get_glossary()
     df_trop = get_trophies()
+    count = 0
     for i, row in df_gloss.iterrows():
+        count += 1
         index, term, termdesc = i, row[0], row[1]
-        cursor.execute('INSERT INTO glossary (id,term,termdesc) VALUES (?,?,?)',(index,term,termdesc))
+        cursor.execute('INSERT INTO glossary (id,term,termdesc) VALUES (?,?,?)',(count,term,termdesc))
+    count = 0
     for i, row in df_trop.iterrows():
+        count += 1
         index, trophy, tropdesc, tier = i, row[0], row[1], row[2]
-        cursor.execute('INSERT INTO trophies (id, tier, trophy, tropdesc) VALUES (?,?,?,?)',(index, tier, trophy, tropdesc))
+        cursor.execute('INSERT INTO trophies (id, tier, trophy, tropdesc) VALUES (?,?,?,?)',(count, tier, trophy, tropdesc))
 
 def store_concept():
     cursor.execute("""
@@ -302,23 +305,23 @@ print('connected')
 
 cursor = connect.cursor()
 
-# demo_start()
+demo_start()
 
-# table_setup()
+table_setup()
 
 start = time.time()
 
 # store_cards()
 
-# store_wallpaper()
+store_wallpaper()
 
 # store_gameplay()
 
-# store_music()
+store_music()
 
-# store_concept()
+store_concept()
 
-# store_dfs()
+store_dfs()
 
 end = time.time()
 
