@@ -1,0 +1,32 @@
+Starter Deck
+['2x Bewitching Elf Archeress', '1x Biolith Battle Chariot', '2x Elven Berserker Maiden', '1x Flame Magus', '1x Giant Axe Dwarf', '2x Hellfire Spitter', '1x Sciondar Fire God', '2x Se Hollyn Fortress', '1x Stone Wing Dwarf', '1x Taurus Monolith', '1x Triceptaur Behemoth', '2x Tritonan Ice Guard', '2x Twin Goblins', '2x Venoan Assassin', '2x Verzar Foot Soldier', '1x White Cubic', '2x Beguiling Fog', '1x Fissures of Goghlie', '2x Healing Shower', '1x Parmetic Holy Feast']
+
+Fire Crusader
+['2x Bewitching Elf Archeress', '1x Didi the Enlightened', '2x Flame Ascetic', '2x Flame Magus', '2x Freedonian Wanderer', '2x Hellfire Spitter', '1x Lesser Gravenoa', '1x Morning Star Warrior', '2x Novogus Catapult', '1x Novogus Golem', '1x Partmole Flame Guard', '1x Partmole Flame Lizard', '1x Skeleton Soldier', '2x Twin Goblins', '2x Verzar Foot Soldier', '2x Clare Wil’s Banner', '1x Fissures of Goghlie', '2x Healing Shower', '2x Sciondar Inferno']
+
+Water Barrage
+['2x Aluhja Priestess', '1x Biolith Bomber', '2x Cloud Runner', '1x Elven Berserker Maiden', '1x Juno Tree Haunt', '1x Mercenary Savior Latoo', '2x Monk Elder of Okunada', '2x Skeleton Soldier', '2x Sleeptrap', '2x Stone Wing Dwarf', '1x Tentacles of Possession', '2x Tritonan Harpoonsman', '2x Tritonan Ice Guard', '2x Venoan Assassin', '1x Fissures of Goghlie', '2x Clare Wil’s Banner', '2x Ice Flood of Okunada', '2x Summoner Mesmer’s Errand']
+
+ Earth Emperor
+['2x Aluhja Priestess', '1x Arelai the Protector', '2x Flame Magus', '2x Giant Axe Dwarf', '1x Great Minos of Sciondar', '1x Imperial Biolith Guard', '2x Novogus Catapult', '1x Partmole Fire Oracle', '2x Partmole Flame Lizard', '1x Se Hollyn Fortress', '2x Stone Wing Dwarf', '2x Tritonan Harpoonsman', '2x Verzar Canine', '2x Verzar Foot Soldier', '2x Beguiling Fog', '1x Fissures of Goghlie', '2x Fist of Verzar', '2x Summoner Mesmer’s Errand']
+
+Wood Swarm
+['2x Bewitching Elf Archeress', '1x Biolith Battle Chariot', '1x Cloud Runner', '1x Edin the Persecuted', '1x Elven Rider', '2x Freedonian Wanderer', '2x Hellfire Spitter', '2x Leapfrog Bandit', '2x Monk Elder of Okunada', '2x Samurai Nagirashu', '2x Sleeptrap', '2x Tritonan Harpoonsman', '2x Twin Goblins', '1x\xa0Queen’s Servant', '2x Beguiling Fog', '1x Fissures of Goghlie', '2x Healing Shower', '2x Wrathful Winds of Juno']
+
+Biolith Scourge
+['2x Behemoth Groundbreaker', '2x Biolith Battle Chariot', '2x Biolith Bomber', '1x Flame Magus', '2x Freedonian Wanderer', '2x Imperial Biolith Guard', '2x Leapfrog Bandit', '1x Monk Elder of Okunada', '2x Morning Star Warrior', '1x Novogus Catapult', '1x Ouroboros Dragon', '1x Samurai Nagirashu', '2x Skeleton Soldier', '1x Taurus Monolith', '2x Tritonan Ice Guard', '1x Goghlie Altar', '2x Healing Shower', '1x Seer Vizak’s Calamity', '2x Summoner Mesmer’s Errand']
+
+Fire King’s Rage
+['1x Parmetic Holy Feast', '1x Fissures of Goghlie', '2x Flame Novice', '2x Flame Guard Recruit', '2x Flame Lizard Archer', '2x Partmole Axethrower', '1x Beacon of Cai-Shae', '1x Behemorph', '1x Flame Lizard Commander', '1x Flameheart', '1x Shaman Zolda', '2x Relentless Skeleton', '1x Dwarf Sniper', '1x Novogus Warrior', '1x Verzar Golem', '2x Tree Foxes', '1x Leapfrog Boss', '1x Flailmonger', '1x Behemoth Terrorformer', '1x Dhees’s Command', '1x Lament for Clare Wil', '2x Aluhjan Fieldbond', '1x Festival of Fire']
+
+Water Conquest
+['1x Goghlie Altar', '1x Fissures of Goghlie', '2x Cloudrunner Marauder', '2x Queen’s Courier', '2x Frost Guards', '1x Venoan Spy', '1x Siam’s Lookout', '2x Shadow Diver', '1x Okunada Moving Temple', '1x Queen’s Emissary', '1x Corleo, Venoan Capo', '2x Relentless Skeleton', '1x Dwarf Battlebuggy', '1x Tree Foxes', '2x Leapfrog Boss', '1x Elven Plaguedancer', '1x Darksword Samurai', '1x Athenix Citadel', '1x Behemoth Terrorformer', '1x Aluhjan Regeneration', '1x Ninja Fate Enhancer', '2x Aluhjan Fieldbond', '1x Festival of Water']
+
+Earth Atonement
+['1x Parmetic Holy Feast', '1x Fissures of Goghlie', '1x Flame Novice', '2x Flame Guard Recruit', '1x Behemorph', '1x Flame Lizard Commander', '1x Cloudrunner Marauder', '2x Frost Guards', '2x Verzar Swordsman', '2x Relentless Skeleton', '2x Dwarf Sniper', '1x Battering Ram', '2x Novogus Warrior', '2x Dwarf Battlebuggy', '1x Novogus Sinbearer', '1x Vamas, Tomb Sentinel', '1x Flailmonger', '1x Behemoth Terrorformer', '1x Dhees’s Command', '1x Lament for Clare Wil', '2x Aluhjan Fieldbond', '1x Festival of Earth']
+
+Wood Unleashed
+['1x Goghlie Altar', '1x Fissures of Goghlie', '1x Flame Novice', '2x Flame Guard Recruit', '2x Cloudrunner Marauder', '1x Venoan Spy', '1x Siam’s Lookout', '1x Ship’s Surgeon', '2x Tree Foxes', '1x Elven Soul Hunter', '1x Elven Soul Hunter', '2x Leapfrog Boss', '1x Elven Plaguedancer', '1x Goblin Basher', '2x Goblin Bomber', '1x Goblin Fort', '1x Alchemist’s Lab', '1x Preacher Noova', '1x Athenix Citadel', '1x Behemoth Terrorformer', '1x Aluhjan Regeneration', '1x Ninja Fate Enhancer', '2x Aluhjan Fieldbond', '1x Festival of Earth']
+
+Biolith Godmaker
+['1x Goghlie Altar', '1x Summoner Mesmer’s Errand', '2x Flame Novice', '1x Behemorph', '1x Cloudrunner Marauder', '2x Queen’s Courier', '2x Verzar Swordsman', '1x Dwarf Sniper', '1x Tree Foxes', '1x Elven Soul Hunter', '1x Elven Plaguedancer', '1x Athenix Citadel', '2x Flailmonger', '2x Biolith Centurion', '2x Biolith War Chariot', '2x\xa0 Behemoth Terrorformer', '1x Archiver', '1x Biolith Battleship', '1x Dhees’s Command', '2x Aluhjan Regeneration', '1x Ninja Fate Enhancer', '1x Seer Vizak’s Cleansing']

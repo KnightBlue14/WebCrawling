@@ -4,6 +4,7 @@ import os
 from threading import Thread
 import sys
 import pandas as pd
+from pathlib import Path
 
 
 def health_check():
@@ -19,12 +20,12 @@ def get_glossary():
         #     print(line.text)
         ptext = [line.text.split('\n') for line in glosssoup.find_all('p')][2:-8]
         df_gloss = pd.DataFrame(ptext)
+        return df_gloss
 
 
 def get_trophies():
     url = requests.get(f'https://theeyeofjudgment.wordpress.com/game-guide/trophy-guide')
     glosssoup = BeautifulSoup(url.text,'html.parser')
-    strongtext = [line.text for line in glosssoup.find_all('strong')]
     ptext = [line.text.split('\n') for line in glosssoup.find_all('p')][:-9]
     for i in ptext:
         if len(i) > 2:
@@ -38,43 +39,98 @@ def get_trophies():
         if len(i) > 0:
             i.append(tier)
         ptext[ptext.index(i)] == i
-    #print(ptext)
     df_trop = pd.DataFrame(ptext).dropna()
-    #print(df_trop)
+    return df_trop
 
-#get_glossary()
-#get_trophies(,'deck-building','sample-decks')
+# get_glossary()
+# get_trophies()
 
 def get_management():
     try:
         os.makedirs('Management')
     except FileExistsError:
-        pass 
-    links = ['pre-constructed-deck-list']
+        pass
+    links = ['sample-decks']
     for link in links:
-        redact = 9
+        redact = 23
         if link == 'sample-decks':
-            redact = 20
+            redact = 10
+        elif link == 'pre-constructed-deck-list':
+            redact = 7
         url = f'https://theeyeofjudgment.wordpress.com/deck-management/{link}/'
         u = requests.get(url)
         usoup = BeautifulSoup(u.text,'html.parser')
-        ptext = [line.text.split('\n') for line in usoup.find_all('strong')]
-        title = []
-        cards = []
+        ptext = [line.text.split('\n') for line in usoup.find_all('p')][:redact]
+        count, writepre, writesam, writedeck = 0, 0, 0, 0
+        textpre, textsam, textdeck = Path('prebuilt.txt'), Path('samples.txt'), Path('deckbuilding.txt')
+        if textpre.exists:
+            writepre += 1
+        if textsam.exists:
+            writesam += 1
+        if textdeck.exists:
+            writedeck += 1
+        titles, decks = [], []
         for p in ptext:
             if link =='pre-constructed-deck-list':
-                print(p)
+                if writepre == 0:
+                    if len(p) > 30:
+                        first, second, third = [],[],[]
+                        ticker = 1
+                        counter = 0
+                        matches = [i+1 for i, item in enumerate(p) if item == '']
+                        for i in p:
+                            counter += 1
+                            if counter in matches:
+                                ticker += 1
+                                continue
+                            if ticker == 1:    
+                                first.append(i)
+                            if ticker == 2:    
+                                second.append(i)
+                            if ticker == 3:    
+                                third.append(i)
+                        first_title, second_title, third_title = first[0], second[0], third[0]
+                        first.pop(0), second.pop(0), third.pop(0)
+                        with open("prebuilt.txt", "a", encoding="utf-8") as f:
+                                f.write(f"{first_title}\n")
+                                f.write(f"{first}\n\n")
+                                f.write(f"{second_title}\n")
+                                f.write(f"{second}\n\n")
+                                f.write(f"{third_title}\n")
+                                f.write(f"{third}\n\n")
+                                f.close()
+                    else:
+                        title = p[0]
+                        p.pop(0)
+                        print(title, p)
+                        with open("prebuilt.txt", "a", encoding="utf-8") as f:
+                            f.write(f"{title}\n")
+                            f.write(f"{p}\n\n")
+                            f.close()
             elif link == 'deck-building':
-                print(p[0])
+                if writedeck == 0:
+                    with open("deckbuilding.txt", "a", encoding="utf-8") as f:
+                        f.write(f"{p[0]}.\n")
+                        f.close()
             else:
                 if len(p[0]) != 0:
                     if 'youtube' not in p[0]:
-                        print(p)
+                        count += 1
+                        if count % 2 != 0:
+                            #print(p[0])
+                            titles.append(p[0])
+                        else:
+                            #print(p)
+                            decks.append(p)
+        if writesam == 0:
+            for title, deck in zip(titles,decks):
+                with open("samples.txt", "a", encoding="utf-8") as f:
+                    f.write(f"{title}\n")
+                    f.write(f"{deck}\n\n")
+                    f.close()
 
-        print('\n\n\n')
 
-
-# get_management()
+get_management()
 
 
 def get_cards():
@@ -118,14 +174,14 @@ def get_media():
                 cardname = src.get('src').split('/')[7].replace(f'?w={size}','')
                 cardlink = src.get('src').replace(f'?w={size}','')
                 down = requests.get(cardlink,stream=True)
-                # try:
-                #     os.makedirs(f'Media/{link}')
-                # except FileExistsError:
-                #     pass 
-                # if os.path.exists(f'Media/{link}/{cardname}') == False:
-                #     file = open(f'Media/{link}/{cardname}','wb')
-                #     file.write(down.content)
-                #     file.close()
+                try:
+                    os.makedirs(f'Media/{link}')
+                except FileExistsError:
+                    pass 
+                if os.path.exists(f'Media/{link}/{cardname}') == False:
+                    file = open(f'Media/{link}/{cardname}','wb')
+                    file.write(down.content)
+                    file.close()
 
 def get_wallpaper():
     try:
@@ -138,8 +194,6 @@ def get_wallpaper():
     usoup = BeautifulSoup(u.text,'html.parser')
     for name in usoup.find_all('dl'):
         fullname = name.text.strip().replace(' ','_').replace('×','x')
-        src_img = name.find_all('img')
-        #print(src_img[0],'\n\n')
         src_link = name.find_all('a')
         type = src_link[0].get('href').split('.')[-1]
         down = requests.get(src_link[0].get('href'),stream=True)
@@ -165,7 +219,7 @@ def get_music():
         listing = song.text.split('\n')
         if len(listing) > 1:
             link = listing[-1]
-            title = listing[-2]
+            title = listing[-2].replace(' ','_')
             filetype = link.split('.')[-1]
             down = requests.get(link,stream=True)
             if os.path.exists(f'Music/{title}') == False:
@@ -204,7 +258,7 @@ def archive():
 
     return print('All tasks completed')
 
-#archive()
+# archive()
 
 
 

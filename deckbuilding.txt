@@ -1,0 +1,23 @@
+.
+Taken from the Playstation Blog:.
+“In any trading card game, deck building is always a fun, yet challenging task. I’ve spent many endless nights trying, playing, tweaking (then eventually trashing) new EYE OF JUDGMENT deck ideas. Our game designer, Yasuke Watanabe, knows this, too, and wanted to provide some interesting reading for all you EOJ deck builders (please forgive the rough translation and the flashbacks to Math class):.
+——————.
+Hi,.
+We’ve created a simple formula to manage mana when building decks. I hope this material will be useful to our EOJ fans..
+Currently, the basic system of EOJ is as follows;.
+From this basic system above, in case specific effects (including an use of Ritual) are eliminated and then proceed the game until the end, the following formular will become possible:.
+Gross acquired mana (excluding unique cases specific to certain cards) for each game = 50 mana (2 mana x 25 turns).
+Creatures Total cost = Total addition computation of all creatures’ mana cost in the deck..
+If the total mana cost of all creatures in the deck exceeds 50, some creatures can’t be summoned (due to the high summoning cost) therefore the player can’t summon creatures at some turn or until the final turn. Also, if mana is used for the activation, the summoning mana will be reduced more..
+When the use of “drawing cards” (like #128: Queen’s Courier & #130: Venoan Spy, seen above) into the deck / the use of Ritual / the exit mana etc… are intertwined, the formula will change to as follows:.
+Modified Gross acquired mana = 2 x 25 – X + Y – Z + W.
+■ X = The number of cards which is drawn from the deck in non-drawing phase..
+Therefore, the following formulas can be concluded:.
+A: Total costs of creatures > Gross acquired mana = It might disrupt the deck operation due to lack of mana at any one time..
+B: Total costs of creatures = Gross acquired mana = Basically no disruption in summoning creatures, but there is a possibility to disrupt if there are creature activations / cast spells, etc..
+C: Total costs of creatures < Gross acquired mana = It is possible to move without disruption in summoning creatures and activations until the difference between the total costs of mana and Gross acquired mana has been payed..
+The formula will change infinitely depending on uncertain cases which include opening moves and drawing cards..
+So it will be appreciated if you could understand this is a simple guiding “Basic Mana Operation Formula”..
+When you create decks, try this “Basic Mana Operation Formula” to check your deck’s operation level..
+Best regards,.
+Yusuke Watanabe”.

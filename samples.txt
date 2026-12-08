@@ -1,0 +1,12 @@
+Mana Control Deck by tomden
+['1x Summoner Mesmer’s Lapse', '1x Beguiling fog', '1x Granvenoa Alter', '1x Theraclave tollgate', '1x Partmole flame Lizard', '1x Flame ascetic', '1x Flame guard recruit', '1x Partmole gatekeeper', '2x Moving isle of kadena', '1x Siam, traitor of the seas', '3x Cloudrunner marauder', '1x Frost guards', '1x Sarma of tinoa', '3x Verzar foot soldier', '1x Dwarf sniper', '1x Elven beserker maiden', '2x Tree foxes', '3x Goblin fanfare', '1x Biolith bomber', '3x Flailmonger']
+
+Attrition Deck by tomden
+['1x Parmetic Holy Feast', '1x Goghlie Altar', '1x Summoner Mesmer’s Lapse', '1x Mesmer’s Envoy', '2x Partmole Flame Lizard', '1x Flame Novice', '1x Cloud Runner', '1x Moving Isle of Kadena', '1x Cloudrunner Marauder', '1x Frost Guards', '1x Darkwater Syren', '2X Novogus Catapult', '2x Verzar Swordsman', '1x Dwarf Sniper', '1X Archbishop Jirva', '1x Skeleton Archer', '1x Dark Ozeke Kihomary', '1x Bewitching Elf Archeress', '2x Elven Rider', '1x Tree foxes', '2x Elven Plaguedancer', '1x Imerial Biolith Guard', '1x Arc Satellite Cannon', '1x Flialmonger', '1x Spire of juno']
+
+Cheap Deck Series 1 by tomden
+['1x Parmetic Holy Feast', '1x Goghlie Altar', '1x Beguiling fog', '1x Healing shower', '1x Summoner mesmer’s errand', '1x Hellfire spitter', '1x Partmole flame lizard', '1x Partmole fire oracle', '1x Triceptaur behemoth', '1x Didi the enlightened', '1x Tritonan ice guard', '1x Tritonan harpoonsman', '1x Aluhja priestess', '1x Venoan assassin', '1x Verzar foot soldier', '1x Skeleton soldier', '2x Novogus catapult', '1x Novogus golem', '1x Leapfrog bandit', '1x Bewithing elf archeress', '1x Samurai nagirashu', '1x Juno tree haunt', '1x Elven rider', '1x Biolith bomber', '2x Imperial biolith guard', '1x Dragoon dragon cavalry', '1x Ouroboros dragon', '1x White cubic']
+
+Power/Speed Highlander Deck by Oni-Wolf
+['1x Flame Magus', '1x Flame Novice', '1x Freedonian Wanderer', '1x Partmole Flame Lizard', '1x Flame Ascetic', '1x Didi the Enlightened', '1x Mond Elder of Okunada', '1x Blue Lycanthrope', '1x Aluhja Priestess', '1x Tentacles of Possession', '1x Venoan Spy', '1x Venoan Assassin', '1x Verzar Canine', '1x Far Land Sand Dog', '1x Golden Lycanthrope', '1x Spider Ninja', '1x Dark Yokozuna Sekimaru', '1x Novogus Golem', '1x Green Lycanthrope', '1x Bewitching Elf Archeress', '1x Tree Foxes', '1x Elven Berserker Maiden', '1x Samurai Nagirashu', '1x Juno Tree Haunt', '1x Inquisitor Koog', '1x Parmetic Holy Feast', '2x Beguiling Fog', 'Clare Wil’s Banner x2 (or Lament of Clare Wil or Fissures of Goghlie)']
+
