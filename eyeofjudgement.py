@@ -50,7 +50,7 @@ def get_management():
         os.makedirs('Management')
     except FileExistsError:
         pass
-    links = ['sample-decks']
+    links = ['sample-decks','deck-building','pre-constructed-deck-list']
     for link in links:
         redact = 23
         if link == 'sample-decks':
@@ -63,11 +63,11 @@ def get_management():
         ptext = [line.text.split('\n') for line in usoup.find_all('p')][:redact]
         count, writepre, writesam, writedeck = 0, 0, 0, 0
         textpre, textsam, textdeck = Path('prebuilt.txt'), Path('samples.txt'), Path('deckbuilding.txt')
-        if textpre.exists:
+        if textpre.is_file():
             writepre += 1
-        if textsam.exists:
+        if textsam.is_file():
             writesam += 1
-        if textdeck.exists:
+        if textdeck.is_file():
             writedeck += 1
         titles, decks = [], []
         for p in ptext:
@@ -102,7 +102,6 @@ def get_management():
                     else:
                         title = p[0]
                         p.pop(0)
-                        print(title, p)
                         with open("prebuilt.txt", "a", encoding="utf-8") as f:
                             f.write(f"{title}\n")
                             f.write(f"{p}\n\n")
@@ -110,7 +109,7 @@ def get_management():
             elif link == 'deck-building':
                 if writedeck == 0:
                     with open("deckbuilding.txt", "a", encoding="utf-8") as f:
-                        f.write(f"{p[0]}.\n")
+                        f.write(f"{p}\n")
                         f.close()
             else:
                 if len(p[0]) != 0:
