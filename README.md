@@ -167,3 +167,38 @@ With all of this, we have successfully scraped a website, archived the contents 
 To reiterate, different websites will be built differently. I have built multiple crawlers for specific websites due to these differences, even though the fundamental idea is much the same. The major changes will come from what you are specifically after - you can include dates in names, you can add ways to automate cleanup, you can be more selective based on how the urls are setup, as long as the architecture of the website allows for it.
 
 And once again, this repo is for educational purposes, and is not an endorsement of piracy. The example provided is for a game that is no longer supported by the creators.
+
+## UPDATE - Hetzner API
+
+Since beginning this project, Hetzner have made their inference API available, allowing for use of open LLMs. I have updated the archive file to use this model, though you can switch it back to Ollama.
+
+Since it is remote, the local resource usage is reduced to practically nill, and proceeds much faster than before. As you can see in the benchmarks.txt file, adding all of the wallpapers with descriptions took, on the high end, just shy of 150 seconds. With the API, that time was reduced to just over 30 seconds or roughly 0.2 times as long.
+
+In terms of monetary cost, GLM-5.3-Flash runs at €0.12 per million input tokens and €0.48 per million output , while Qwen 4 runs at €0.066 input and €0.396 output. For this project, that is not much, only consuming €0.1 between them across my testing, including the final run for all tables, but for a larger project this would need to be monitored closely. Thankfully, Hetzner allows you to generate per project API keys, and set limits in their monitor usage, so you can easily set up railguards to limit spending.
+
+Some quick notes for using an API in your scripts - in order to use the API with images, you need to pass either a url for the image, or encode the file to pass it the model. In my case, I used the latter -
+```
+def LLMimage(picture):
+    with open(f"{picture}", "rb") as image_file:
+        b64_image = base64.b64encode(image_file.read()).decode("utf-8")
+    response = client.chat.completions.create(
+        reasoning_effort="low",
+        model="Qwen/Qwen4-35B-A3B",
+        messages=[
+            {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "Provide a short description of the image. Do not refer to any IPs or properties. Be brief and direct."},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{b64_image}",
+                    },
+                },
+            ],
+        }],
+        )
+    return response.choices[0].message.content
+```
+
+I also set the reasoning effort to low, as it saves both on time and tokens spent thinking. It does mean that the prompts are less tailored to the use case, so the model does reference the fact that the cards are playing cards or mentions logos in descriptions, but they are still accurate enough that I consider them fit for purpose.

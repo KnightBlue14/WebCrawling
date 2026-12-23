@@ -2,13 +2,10 @@ import sqlite3
 import hashlib
 import os
 import sys
-import PIL
 from PIL import Image
 import time
-import mutagen
 from mutagen.mp3 import MP3
 from eyeofjudgement import get_glossary, get_trophies
-import pandas as pd
 
 home = os.path.dirname(os.path.abspath(sys.argv[0]))
 
@@ -38,7 +35,7 @@ def compute_file_hash(file_path, algorithm='sha256'):
     return hash_func.hexdigest()
 
 def find_res(file_path):
-    file = PIL.Image.open(file_path)
+    file = Image.open(file_path)
     width, height = file.size
     res = str(width) + 'x' + str(height)
     return res

@@ -3,14 +3,49 @@ import ollama
 import hashlib
 import os
 import sys
-import ffmpeg
-import PIL
 from PIL import Image
 import time
-import mutagen
 from mutagen.mp3 import MP3
 from eyeofjudgement import get_glossary, get_trophies
-import pandas as pd
+from openai import OpenAI
+from dotenv import load_dotenv
+import base64
+
+load_dotenv()
+
+client = OpenAI(
+    base_url="https://inference.hetzner.com/v1",
+    api_key=os.getenv("HETZNER_KEY")
+)
+
+def LLMimage(picture):
+    with open(f"{picture}", "rb") as image_file:
+        b64_image = base64.b64encode(image_file.read()).decode("utf-8")
+    response = client.chat.completions.create(
+        reasoning_effort="low",
+        model="Qwen/Qwen4-35B-A3B",
+        messages=[
+            {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "Provide a short description of the image. Do not refer to any IPs or properties. Be brief and direct."},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{b64_image}",
+                    },
+                },
+            ],
+        }],
+        )
+    return response.choices[0].message.content
+
+def LLMimageOllama(image):
+    chat = ollama.generate(model=model, 
+                    prompt='Provide a short description of the image. Do not refer to any IPs or properties. Be brief and direct.', 
+                    images=[image])
+    return chat['response']
+
 
 model = 'qwen3.5:4b'
 
@@ -41,7 +76,7 @@ def compute_file_hash(file_path, algorithm='sha256'):
     return hash_func.hexdigest()
 
 def find_res(file_path):
-    file = PIL.Image.open(file_path)
+    file = Image.open(file_path)
     width, height = file.size
     res = str(width) + 'x' + str(height)
     return res
@@ -138,7 +173,7 @@ def store_cards():
         end = 0
     count = 0
     home = os.path.dirname(os.path.abspath(sys.argv[0]))
-    directory = os.listdir('Cards')
+    directory = os.listdir('EyeofJudgement/Cards')
     for folder in directory:
         pics = os.listdir(f'EyeofJudgement/Cards/{folder}')
         os.chdir(f'EyeofJudgement/Cards/{folder}')
@@ -160,9 +195,8 @@ def store_cards():
                     name = 'No_name_provided'
                 type = pic.split('.')[1]
                 hash = compute_file_hash(pic)
-                desc = ollama.generate(model=model, prompt='Provide a short description of the character in the centre of the playing card. Do not refer to any IPs or properties. Be brief and direct.', images=[pic])
-                desc_up = desc['response']
-                cursor.execute('INSERT INTO cards (id, cardset, number, name, type, carddesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?,?,?)',(count, set, number, name, type, desc_up, size, res, hash))
+                desc = LLMimage(f'{pic}')
+                cursor.execute('INSERT INTO cards (id, cardset, number, name, type, carddesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?,?,?)',(count, set, number, name, type, desc, size, res, hash))
                 connect.commit()                
         os.chdir(home)
 
@@ -187,15 +221,14 @@ def store_wallpaper():
             pass
         else:
             if len(pic.split('_')) > 1:
-                name = '_'.join(pic.split('_')[0:-1])
+                name = '_'.join(pic.split('_')[1:])
             else:
                 name = pic.split('.')[0]
             type = pic.split('.')[1]
             hash = compute_file_hash(pic)
             res = find_res(pic)
-            desc = ollama.generate(model=model, prompt='Provide a short description of the image. Do not refer to any IPs or properties. Be brief and direct.', images=[pic])
-            desc_up = desc['response']
-            cursor.execute('INSERT INTO wallpapers (id, name, type, walldesc, size_KiB, res,hash) VALUES (?,?,?,?,?,?,?)',(count, name, type, desc_up, size, res, hash))
+            desc = LLMimage(f'{pic}')
+            cursor.execute('INSERT INTO wallpapers (id, name, type, walldesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?)',(count, name, type, desc, size, res, hash))
             connect.commit()    
     os.chdir(home)
 
@@ -235,10 +268,9 @@ def store_concept():
         name = pic.split('.')[0]
         type = pic.split('.')[1]
         hash = compute_file_hash(pic)
-        desc = ollama.generate(model=model, prompt='Provide a short description of the image. Do not refer to any IPs or properties. Be brief and direct.', images=[pic])
-        desc_up = desc['response']
+        desc = LLMimage(pic)
         res = find_res(pic)
-        cursor.execute('INSERT INTO concept (id, name, type, condesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?)',(count, name, type, desc_up, size, res, hash))
+        cursor.execute('INSERT INTO concept (id, name, type, condesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?)',(count, name, type, desc, size, res, hash))
         connect.commit()    
     os.chdir(home)
 
@@ -266,9 +298,8 @@ def store_gameplay():
             type = pic.split('.')[1]
             hash = compute_file_hash(pic)
             res = find_res(pic)
-            desc = ollama.generate(model=model, prompt='Provide a short description of the image. Do not refer to any IPs or properties. Be brief and direct.', images=[pic])
-            desc_up = desc['response']
-            cursor.execute('INSERT INTO gameplay (id, name, type, gamedesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?)',(count, name, type, desc_up, size, res, hash))
+            desc = LLMimage(pic)
+            cursor.execute('INSERT INTO gameplay (id, name, type, gamedesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?)',(count, name, type, desc, size, res, hash))
             connect.commit()    
     os.chdir(home)
 
@@ -311,11 +342,11 @@ table_setup()
 
 start = time.time()
 
-# store_cards()
+store_cards()
 
 store_wallpaper()
 
-# store_gameplay()
+store_gameplay()
 
 store_music()
 

@@ -129,7 +129,7 @@ def get_management():
                     f.close()
 
 
-get_management()
+# get_management()
 
 
 def get_cards():

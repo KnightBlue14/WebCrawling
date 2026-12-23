@@ -10,7 +10,13 @@ all wallpapers (14) - 139.92, 134.23, 120.56, 146.78
 
 All concept art (5)- 29.73
 
-No LLM
+Hetzner API for all wallpapers - 32.11 seconds, 36524 input tokens (GLM-5.3-flash, reasoning low)
+
+Hetzner API for all cards - 605.29 seconds, 370098 input tokens (GLM-5.3-flash, reasoning low)
+
+Hetzner API for all items - 1155.88 seconds, 321925 input tokens, 63112 output tokens (Qwen4-35B, reasoning low)
+
+Non-LLM uploads
 
 All music (21)- 0.03
 
