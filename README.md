@@ -1,6 +1,6 @@
 # Web Crawling
 
-In the age of AI, companies have used web crawlers, among many other methods, to scrape websites, using the output to train AI models. In addition, they have collectively been hoarding the resources to deploy said models, including GPUs, storage and, especially, RAM, forcing everyone else to fight over the scraps. As a result, many community led websites have been forced to shut their doors, due to, among other reasons, the increased cost of maintenance, with core compnents doubling, if not tripling, if not quintupling in price for regular consumers. 
+In the age of AI, companies have used web crawlers, among many other methods, to scrape websites, using the output to train AI models. In addition, they have collectively been hoarding the resources to deploy said models, including GPUs, storage and, especially, RAM, forcing everyone else to fight over the scraps. As a result, many community led websites have been forced to shut their doors, due to, among other reasons, the increased cost of maintenance, with core components doubling, if not tripling, if not quintupling in price for regular consumers. 
 
 This has prompted me to begin looking into my own web crawling and archiving solutions, to help preserve these archives in the event they cannot continue to operate. Success has been mixed, as some sites operate protections against such measures (as they should, for reasons I'll explain later), but others have either gone without or used more lenient security, usually due to the subject being so niche or the community so small that it isn't really necessary.
 
@@ -77,7 +77,7 @@ Having such a function saves you needing to manually find and delete the broken 
 
 ### Media
 
-Similarly, we can grab more additional media. In this case, wallpapers, gameplay snippets, the soundtrack, and concept art (there is a video page, but it led to an embedded Youtube video that no longer works). Once again, we make sure to get the original scan, and sort them in their own directories.
+Similarly, we can grab some additional media. In this case, wallpapers, gameplay snippets, the soundtrack, and concept art (there is a video page, but it led to an embedded Youtube video that no longer works). Once again, we make sure to get the original scan, and sort them in their own directories.
 
 ### Music
 
@@ -170,7 +170,7 @@ And once again, this repo is for educational purposes, and is not an endorsement
 
 ## UPDATE - Hetzner API
 
-Since beginning this project, Hetzner have made their inference API available, allowing for use of open LLMs. I have updated the archive file to use this model, though you can switch it back to Ollama.
+Since beginning this project, Hetzner have made their inference API available, allowing for use of open LLMs. I have updated the archive file to use this model, though you can switch it back to Ollama by switching the function.
 
 Since it is remote, the local resource usage is reduced to practically nill, and proceeds much faster than before. As you can see in the benchmarks.txt file, adding all of the wallpapers with descriptions took, on the high end, just shy of 150 seconds. With the API, that time was reduced to just over 30 seconds or roughly 0.2 times as long.
 

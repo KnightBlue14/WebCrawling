@@ -18,7 +18,7 @@ client = OpenAI(
     api_key=os.getenv("HETZNER_KEY")
 )
 
-def LLMimage(picture):
+def LLMimage(picture,format):
     with open(f"{picture}", "rb") as image_file:
         b64_image = base64.b64encode(image_file.read()).decode("utf-8")
     response = client.chat.completions.create(
@@ -32,7 +32,7 @@ def LLMimage(picture):
                 {
                     "type": "image_url",
                     "image_url": {
-                        "url": f"data:image/jpeg;base64,{b64_image}",
+                        "url": f"data:image/{format};base64,{b64_image}",
                     },
                 },
             ],
@@ -195,7 +195,7 @@ def store_cards():
                     name = 'No_name_provided'
                 type = pic.split('.')[1]
                 hash = compute_file_hash(pic)
-                desc = LLMimage(f'{pic}')
+                desc = LLMimage(f'{pic}',type)
                 cursor.execute('INSERT INTO cards (id, cardset, number, name, type, carddesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?,?,?)',(count, set, number, name, type, desc, size, res, hash))
                 connect.commit()                
         os.chdir(home)
@@ -227,7 +227,7 @@ def store_wallpaper():
             type = pic.split('.')[1]
             hash = compute_file_hash(pic)
             res = find_res(pic)
-            desc = LLMimage(f'{pic}')
+            desc = LLMimage(f'{pic}',type)
             cursor.execute('INSERT INTO wallpapers (id, name, type, walldesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?)',(count, name, type, desc, size, res, hash))
             connect.commit()    
     os.chdir(home)
@@ -268,7 +268,7 @@ def store_concept():
         name = pic.split('.')[0]
         type = pic.split('.')[1]
         hash = compute_file_hash(pic)
-        desc = LLMimage(pic)
+        desc = LLMimage(f'{pic}',type)
         res = find_res(pic)
         cursor.execute('INSERT INTO concept (id, name, type, condesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?)',(count, name, type, desc, size, res, hash))
         connect.commit()    
@@ -298,7 +298,7 @@ def store_gameplay():
             type = pic.split('.')[1]
             hash = compute_file_hash(pic)
             res = find_res(pic)
-            desc = LLMimage(pic)
+            desc = LLMimage(f'{pic}',type)
             cursor.execute('INSERT INTO gameplay (id, name, type, gamedesc, size_KiB, res, hash) VALUES (?,?,?,?,?,?,?)',(count, name, type, desc, size, res, hash))
             connect.commit()    
     os.chdir(home)
